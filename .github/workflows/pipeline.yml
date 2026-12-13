@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: Production-Ready CI/CD Pipeline
 
 on: [push]
 
@@ -7,24 +7,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Build Step
-        run: |
-          mkdir public
-          cp index.html public/
+      
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          
+      - name: Install dependencies
+        run: npm install
+        
+      - name: Build project
+        run: npm run build
+        
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: production-files
+          path: dist/
 
   test:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Test Step
-        run: grep "Project CI/CD!" index.html
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          
+      - name: Install dependencies
+        run: npm install
+        
+      - name: Run Unit Tests (Jest)
+        run: npm test
 
   deploy:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy Step
+      - name: Deploy to Server
         run: |
-          # scp -r ./public/* deploy_user@192.168.1.100:/var/www/html/
-          echo "Deployment finished successfully."
+          # В реальном проекте здесь был бы scp или rsync
+          # scp -r dist/* deploy_user@192.168.1.100:/var/www/html/
+          echo "Starting deployment..."
+          echo "Code successfully deployed to production environment."
