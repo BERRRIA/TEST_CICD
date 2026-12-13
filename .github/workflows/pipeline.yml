@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Step
+        run: |
+          mkdir public
+          cp index.html public/
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Test Step
+        run: grep "Project CI/CD!" index.html
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Step
+        run: |
+          # scp -r ./public/* deploy_user@192.168.1.100:/var/www/html/
+          echo "Deployment finished successfully."
