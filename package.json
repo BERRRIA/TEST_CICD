@@ -1,0 +1,13 @@
+{
+  "name": "TEST_CICD",
+  "version": "1.0.0",
+  "description": "CI/CD TEST",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "build": "mkdir -p dist && cp index.html dist/"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
